@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRASH TEST</title>
+</head>
+<body style="background:black; color:lime; font-family:monospace; text-align:center; padding-top:50px;">
+    <h1>SYSTEM OVERFLOW</h1>
+    <p>Si tu vois ce texte, le script est pret.</p>
+    <button id="gogo" style="width:200px; height:100px; background:red; color:white; font-size:20px; border:none;">CLIC SUR GOGO</button>
+    <div id="status" style="margin-top:20px;"></div>
+
+    <script type="text/javascript">
+        // On n'utilise QUE du vieux Javascript (ES5)
+        var garbage = [];
+        
+        document.getElementById('gogo').onclick = function() {
+            document.getElementById('status').innerHTML = "EXECUTION...";
+            
+            // On lance une boucle qui sature le CPU et la RAM par petits morceaux
+            // pour passer sous les radars de la securite 3DS
+            setInterval(function() {
+                // On remplit un tableau avec des gros blocs de texte
+                var block = "";
+                for(var i = 0; i < 5000; i++) {
+                    block += "OVERFLOW_";
+                }
+                garbage.push(block);
+                
+                // On force le processeur graphique a dessiner pour ralentir le systeme
+                var dot = document.createElement("span");
+                dot.innerHTML = ".";
+                document.body.appendChild(dot);
+                
+            }, 5); // Toutes les 5 millisecondes (tres rapide !)
+        };
+    </script>
+</body>
+</html>
